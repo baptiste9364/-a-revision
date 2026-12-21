@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette site DDD</title>
+<meta name="claude:search" content="Maquette cliquable du nouveau site web d'une tribune étudiante de débats. On choisit entre deux variantes graphiques, média ou campagne, et on les regarde en format ordinateur ou mobile. Chaque variante contient toutes les pages : accueil avec vidéo, débats, archives des invités, association, partenaires, contact et page en anglais.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f6,#0d0f18);--ink:light-dark(#0b0d17,#f2f3f8);--panel:light-dark(#ffffff,#171a28);--line:light-dark(#d6d9e6,#2c3047);--blue:#1f3bff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(2vw,12px);background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:17px;margin:0;margin-right:auto}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:600 15px system-ui,sans-serif;min-height:40px;padding:0 16px;border:0;background:none;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.desc{width:100%;margin:0;font-size:14px;opacity:.8}
+.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:0}
+iframe{border:0;width:100%;height:100%;background:#fff;display:block}
+.mobile .stage{padding:24px 12px}
+.mobile iframe{width:390px;max-width:100%;height:min(844px,calc(100% - 8px));border-radius:36px;border:10px solid #111;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Maquette du nouveau site DDD</h1>
+  <div class="seg" role="group" aria-label="Variante">
+    <button type="button" id="va" aria-pressed="true">Variante A · média</button>
+    <button type="button" id="vb" aria-pressed="false">Variante B · campagne</button>
+  </div>
+  <div class="seg" role="group" aria-label="Appareil">
+    <button type="button" id="dd" aria-pressed="true">Ordinateur</button>
+    <button type="button" id="dm" aria-pressed="false">Mobile</button>
+  </div>
+  <p class="desc" id="desc"></p>
+</div>
+<div class="stage"><iframe id="frame" title="Aperçu du site" src="variante-a.html"></iframe></div>
+<script>
+{
+  const desc = {
+    a: "Variante A, média : fond blanc, grands titres larges, aplats bleu électrique et rouge pour l'action. Sobre, façon site de presse.",
+    b: "Variante B, campagne : tout en bleu électrique, lettres condensées comme vos affiches, rouge vif. Plus percutant, façon affiche de campagne."
+  };
+  const st = { v: 'a', d: 'desk' };
+  const parse = () => { const h = location.hash.slice(1); st.v = h.startsWith('b') ? 'b' : 'a'; st.d = h.endsWith('mobile') ? 'mobile' : 'desk'; };
+  const show = (reload) => {
+    document.getElementById('va').setAttribute('aria-pressed', st.v === 'a');
+    document.getElementById('vb').setAttribute('aria-pressed', st.v === 'b');
+    document.getElementById('dd').setAttribute('aria-pressed', st.d === 'desk');
+    document.getElementById('dm').setAttribute('aria-pressed', st.d === 'mobile');
+    document.body.classList.toggle('mobile', st.d === 'mobile');
+    document.getElementById('desc').textContent = desc[st.v];
+    const f = document.getElementById('frame');
+    if (reload) {
+      let inner = '';
+      try { inner = f.contentWindow.location.hash; } catch (e) {}
+      f.src = 'variante-' + st.v + '.html' + inner;
+    }
+  };
+  const set = (k, val) => { const rel = k === 'v' && st.v !== val; st[k] = val; location.hash = st.v + (st.d === 'mobile' ? '-mobile' : ''); show(rel); };
+  document.getElementById('va').addEventListener('click', () => set('v', 'a'));
+  document.getElementById('vb').addEventListener('click', () => set('v', 'b'));
+  document.getElementById('dd').addEventListener('click', () => set('d', 'desk'));
+  document.getElementById('dm').addEventListener('click', () => set('d', 'mobile'));
+  parse(); show(true);
+}
+</script>
+</body>
+</html>

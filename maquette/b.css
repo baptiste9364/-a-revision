@@ -1,0 +1,36 @@
+/* Variante B, « campagne / affiche » : grand aplat bleu partout, lettres condensées comme les affiches, rouge vif. */
+:root{color-scheme:dark;
+  --title:"Anton",Impact,"Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;
+  --bg:#1530e8;--ink:#ffffff;--accent:#ff2a3a;--accent2:#ffd9dc;--ok:#00a35c;
+  --soft:rgba(255,255,255,.18);--line:rgba(255,255,255,.3);--card:#0e22b8;
+  --topbg:#1530e8;--topink:#fff;--radius:0px;
+  --shade:linear-gradient(180deg,rgba(21,48,232,.35) 0%,rgba(10,20,110,.82) 75%,#1530e8 100%);
+  --tickbg:#ff2a3a;--tickink:#fff;--monobg:#ffffff;--monoink:#1530e8;--footbg:#07104f;--footink:#fff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+h1,h2,h3,.track,.fig b,.cday,.mono,.offers strong,.press strong,.names li,.dcard strong,.kicker{text-transform:uppercase;font-weight:400;letter-spacing:.01em}
+body{font-size:18px}
+.brand{text-transform:uppercase;font-size:17px}
+.logo{color:#fff}
+.hero{background:#1530e8}
+.hero h1{font-size:clamp(64px,13vw,190px);line-height:.92}
+.kicker{font-family:var(--title);font-size:20px;letter-spacing:.03em}
+.figs{background:#fff;color:#1530e8}
+.figs .fig b{font-size:clamp(72px,9vw,128px)}
+.neutral{background:#ff2a3a}
+.neutral .names li{border-color:#fff}
+.alt{background:#0e22b8}
+.pagehead{background:#ff2a3a;padding-block:clamp(48px,7vw,104px) clamp(32px,4vw,56px)}
+.pagehead h1{font-size:clamp(64px,11vw,160px);line-height:.92}
+.partner-teaser{background:#fff;color:#1530e8}
+.partner-teaser .btn.primary{color:#fff}
+.dcard img{box-shadow:10px 10px 0 #ff2a3a}
+.acard{background:#fff;color:#1530e8}
+.acard .atext small{color:#ff2a3a}
+.btn.primary{background:#ff2a3a}
+.f[aria-pressed=true]{background:#fff;color:#1530e8;border-color:#fff}
+.chip-past{background:rgba(255,255,255,.22);color:#fff}
+.chip-full{background:#fff;color:#1530e8}
+input,select,textarea{background:#0e22b8;color:#fff}
+.hero h1,.pagehead h1,.detail h1{line-height:1.02;margin-top:.2em}
+h2,h3{line-height:1.1}
+.figs .fig b{font-size:clamp(64px,7vw,112px)}

@@ -1,0 +1,23 @@
+/* Variante A, « média » : fond blanc, typographie large, bleu électrique en aplats, rouge pour l'action. */
+:root{color-scheme:light dark;
+  --title:"Archivo",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;
+  --bg:light-dark(#ffffff,#0a0c16);--ink:light-dark(#0b0d17,#f2f3f8);
+  --blue:#1f3bff;--accent:#ff2d3d;--accent2:light-dark(#1f3bff,#8fa0ff);--ok:#0b8a4a;
+  --soft:light-dark(#e9ebf3,#23263a);--line:light-dark(#d6d9e6,#2c3047);--card:light-dark(#f3f4f9,#151827);
+  --topbg:var(--bg);--topink:var(--ink);--radius:6px;
+  --shade:linear-gradient(90deg,rgba(6,10,40,.88) 0%,rgba(6,10,40,.55) 55%,rgba(6,10,40,.2) 100%);
+  --tickbg:#1f3bff;--tickink:#fff;--monobg:#1f3bff;--monoink:#fff;--footbg:#0b0d17;--footink:#f2f3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+h1,h2,h3,.track,.fig b,.cday,.mono,.offers strong,.press strong,.names li,.dcard strong{font-variation-settings:"wdth" 112;font-weight:800;letter-spacing:-.01em}
+.brand{font-weight:800}
+.logo{color:var(--blue)}#foot .logo{color:#fff}
+.figs{background:var(--blue);color:#fff}
+.figs .fig small,.figs .note{opacity:.85}
+.neutral{background:var(--bg)}
+.neutral .names li:nth-child(3n+1){background:var(--blue);color:#fff;border-color:var(--blue)}
+.alt{background:var(--card)}
+.pagehead{background:var(--blue);color:#fff;padding-block:clamp(48px,7vw,104px) clamp(32px,4vw,56px)}
+.partner-teaser{background:var(--ink);color:var(--bg)}
+.partner-teaser .btn.primary{color:#fff}
+.hero h1{font-variation-settings:"wdth" 125}
+.hero h1{font-variation-settings:"wdth" 100;font-size:clamp(48px,7.4vw,116px)}
