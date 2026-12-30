@@ -1,0 +1,9 @@
+{
+  "name": "piano-tuto",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@audio-samples/piano-velocity8": "1.0.5",
+    "three": "0.180.0"
+  }
+}
