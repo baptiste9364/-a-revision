@@ -26,7 +26,7 @@ if (opt[0] === '--image') {
   const aff = setInterval(() => { const s = (Date.now() - t0) / 1000; console.log(`  image ${fait}/${N} — encore ${fait ? Math.round(s / fait * (N - fait)) : '?'} s`); }, 20000);
   const segs = await Promise.all([...Array(k).keys()].map(async i => {
     const a = Math.floor(N * i / k), b = Math.floor(N * (i + 1) / k), f = path.join(dos, `s${i}.mp4`), [nav, page] = await ouvrir();
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', P.ips, '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', f], { stdio: ['pipe', 'inherit', 'inherit'] }), fini = new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', P.ips, '-i', '-', '-c:v', 'libx264', '-preset', 'fast', '-crf', '20', '-maxrate', '6M', '-bufsize', '12M', '-pix_fmt', 'yuv420p', f], { stdio: ['pipe', 'inherit', 'inherit'] }), fini = new Promise((r, j) => ff.on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
     for (let n = a; n < b; n++) { if (!ff.stdin.write(await image(page, n / P.ips))) await new Promise(r => ff.stdin.once('drain', r)); fait++; }
     ff.stdin.end(); await fini; await nav.close(); return f;
   }));

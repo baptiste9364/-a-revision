@@ -25,3 +25,5 @@ OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ----
 
 basic-pitch.onnx — Basic Pitch, Copyright 2022 Spotify AB, licence Apache 2.0 : http://www.apache.org/licenses/LICENSE-2.0
+
+Polices des textes : Shrikhand et Outfit, via npm `@fontsource`, licence SIL Open Font License 1.1.

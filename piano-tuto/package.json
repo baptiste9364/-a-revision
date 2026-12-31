@@ -4,6 +4,8 @@
   "type": "module",
   "dependencies": {
     "@audio-samples/piano-velocity8": "1.0.5",
+    "@fontsource/outfit": "^6.0.1",
+    "@fontsource/shrikhand": "^6.0.0",
     "three": "0.180.0"
   }
 }

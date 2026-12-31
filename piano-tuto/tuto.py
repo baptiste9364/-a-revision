@@ -97,6 +97,7 @@ def main():
     ap.add_argument("--tempo", type=float, help="tempo en BPM, si tu le connais")
     ap.add_argument("--decalage", type=float, help="si les accords tombent à côté du premier temps : 0, 0.5, 1 ou 1.5")
     ap.add_argument("--duree", type=float, default=74, help="durée visée en secondes (74 par défaut)")
+    ap.add_argument("--decor", choices=["disco", "bleu"], default="disco", help="ambiance : nuit disco rose et or, ou scène bleue sans boule")
     ap.add_argument("--fond", help="image de fond"); ap.add_argument("--peau", help="couleur des mains, par exemple #8d5a3c")
     ap.add_argument("--notes", help="repartir d'un fichier de notes corrigé, sans réécouter le son")
     ap.add_argument("--sortie", default="sorties", help="dossier de sortie"); ap.add_argument("--apercu", action="store_true", help="une seule image, pour vérifier vite")
@@ -109,7 +110,7 @@ def main():
     else: ap.error("donne un son, ou --notes")
     if a.touches_blanches:
         k = arranger.blanches(ton); ton = ((ton[0] + k) % 12, ton[1]); mel = [[x, y, h + k] for x, y, h in mel]; accs = [((r + k) % 12, q) for r, q in accs]
-    P = arranger.lecon(mel, accs, bpm, pas, temps, a.niveau, titre, ton, a.duree, a.peau, a.fond and str(Path(a.fond).resolve()))
+    P = arranger.lecon(mel, accs, bpm, pas, temps, a.niveau, titre, ton, a.duree, a.peau, a.fond and str(Path(a.fond).resolve()), a.decor)
     dos = Path(a.sortie); dos.mkdir(parents=True, exist_ok=True)
     base = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", titre.lower()).encode("ascii", "ignore").decode()).strip("-") or "tuto"
     if not a.notes: ecrire_notes(dos / f"{base}.notes.txt", titre, bpm, pas, temps, ton, mel, accs)

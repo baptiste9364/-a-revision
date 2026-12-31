@@ -1,6 +1,7 @@
 // Mains articulées : squelette WebXR (25 articulations) + cinématique inverse doigt par doigt.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { peau, sequins } from './matieres.js';
 import { LARG, LONG_BLANCHE, HAUT_NOIRE, estNoire } from './clavier.js';
 
 const DOIGTS = [
@@ -12,7 +13,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
 
 export class Main {
-  constructor(cote, couleurPeau) { this.cote = cote; this.s = cote === 'D' ? 1 : -1; this.couleurPeau = couleurPeau; }
+  constructor(cote, couleurPeau, theme) { this.cote = cote; this.theme = theme; this.s = cote === 'D' ? 1 : -1; this.couleurPeau = couleurPeau; }
 
   async charger(scene) {
     const g = await new GLTFLoader().loadAsync(`/modeles/main-${this.cote === 'D' ? 'droite' : 'gauche'}.glb`);
@@ -29,7 +30,9 @@ export class Main {
     }));
     this.angles = [[0, 0, 0.1, 0.1], ...Array(4).fill(0).map(() => [0.3, 0, 0.5])];
     this.maille.frustumCulled = false; this.maille.castShadow = this.maille.receiveShadow = true;
-    this.maille.material = new THREE.MeshPhysicalMaterial({ color: this.couleurPeau, roughness: 0.52, sheen: 0.5, sheenRoughness: 0.5, sheenColor: new THREE.Color('#ff9a78'), clearcoat: 0.06, clearcoatRoughness: 0.6 });
+    const bind = n => new THREE.Vector3().setFromMatrixPosition(this.os[n].matrixWorld);
+    const plis = DOIGTS.flatMap((ch, d) => (d ? [2, 3] : [1, 2]).map(i => ({ p: bind(ch[i]), a: bind(ch[i + 1]).sub(bind(ch[i])).normalize() })));
+    this.maille.material = peau(this.couleurPeau, plis, DOIGTS.map(ch => bind(ch.at(-1))), DOIGTS.slice(1).map(ch => bind(ch[1])), bind('wrist'));
     scene.add(g.scene); this.racine = g.scene;
     // Ongles
     const matO = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(this.couleurPeau).lerp(new THREE.Color('#ffc9bd'), 0.42), roughness: 0.3, clearcoat: 0.45, clearcoatRoughness: 0.2 });
@@ -44,7 +47,7 @@ export class Main {
     });
     // Manche
     const pts = [[0.0290, 0.004], [0.0325, 0.0], [0.0345, 0.004], [0.0345, 0.024], [0.0330, 0.027], [0.0360, 0.031], [0.0400, 0.10], [0.0460, 0.30]].map(a => new THREE.Vector2(...a));
-    this.manche = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), new THREE.MeshStandardMaterial({ color: '#23262f', roughness: 0.92, side: THREE.DoubleSide }));
+    this.manche = new THREE.Mesh(new THREE.LatheGeometry(pts, 96), sequins(...this.theme.manche));
     this.manche.castShadow = this.manche.receiveShadow = true; scene.add(this.manche);
     return this;
   }

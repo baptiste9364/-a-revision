@@ -84,7 +84,7 @@ def choisir_duree(sec, boucle, vise):
     return min(essais, key=lambda e: e[2])
 
 
-def lecon(mel, accs, bpm, pas, temps, niveau, titre, ton, vise=74, peau=None, fond=None):
+def lecon(mel, accs, bpm, pas, temps, niveau, titre, ton, vise=74, peau=None, fond=None, decor="disco"):
     """mel : [début, fin, note] en « pas » (fractions de temps). accs : un accord tous les 2 temps."""
     noms = noms_pour(ton); p = 60 / bpm; total = temps
     mel = registre([m for m in mel if m[0] * pas < total])
@@ -102,7 +102,7 @@ def lecon(mel, accs, bpm, pas, temps, niveau, titre, ton, vise=74, peau=None, fo
     nb_n, nb_a = len({m[2] % 12 for m in mel}), len(set(accs))
     plan = [("DG", 1, total, f"{nb_n} notes, {nb_a} accord{'s' * (nb_a > 1)} : écoute d'abord"), ("D", vit, total, "Étape 1 : main droite, la mélodie"),
             ("G", vit, demi, "Étape 2 : main gauche"), ("DG", vit, total, "Étape 3 : les deux mains, lentement"), ("DG", 1, total, "À toi, à vitesse réelle")]
-    P = dict(ips=30, titre=titre, notes=[], gestes=dict(D=[], G=[]), sections=[], peau=peau, fond=fond); t0 = 1.0
+    P = dict(ips=30, bpm=bpm, decor=decor, titre=titre, notes=[], gestes=dict(D=[], G=[]), sections=[], peau=peau, fond=fond); t0 = 1.0
     for mains, v, long, texte in plan:
         e = p / v; s = dict(t0=t0, t1=t0 + long * e, avance=1.0, mains=mains, texte=texte, vitesse=v, accords=[]); P["sections"].append(s)
         for h, src in (("D", droite), ("G", gauche)):

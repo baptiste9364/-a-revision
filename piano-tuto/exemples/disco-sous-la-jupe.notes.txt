@@ -1,0 +1,9 @@
+titre: Disco sous la jupe
+tempo: 140
+case: 0.5
+tonalite: Rém
+droite: Do5 La4 La4:2 - La4 La4 La4
+droite: Do5 La4 Do5 La4 Sol4:2 La4 La4
+droite: Do5 La4 La4:2 - - La4 La4
+droite: Do5 La4 Do5 La4 Sol4:2 La4:2
+gauche: Sib Lam Lam Rém Sib Lam Lam Rém

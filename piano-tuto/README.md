@@ -36,6 +36,7 @@ npm install --no-save playwright && npx playwright install chromium
 | `--debut 12` | Commence à la 12e seconde du son |
 | `--niveau rythme` | Main gauche qui rebondit, au lieu d'accords tenus |
 | `--touches-blanches` | Transpose pour éviter les touches noires (plus facile, mais plus dans le ton du son original) |
+| `--decor bleu` | Scène bleue et orange, sans boule à facettes (par défaut : `disco`, rose et or) |
 | `--fond image.jpg` | Ton image derrière les notes |
 | `--peau "#8d5a3c"` | Couleur des mains |
 | `--tempo 139` | Impose le tempo si celui trouvé est faux |
